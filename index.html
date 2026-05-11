@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mother's Day, Oma!</title>
+    <style>
+        /* Color Palette: Beige background, Red accents */
+        :root {
+            --bg-color: #F5F5DC; 
+            --accent-color: #B22222; 
+            --text-color: #333333;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            font-size: 2.8rem;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* Puzzle Board - Scaled perfectly for a 1600x1200 image (4:3 ratio) */
+        #puzzle-board {
+            width: 800px; /* 4 cols * 200px */
+            height: 600px; /* 3 rows * 200px */
+            border: 4px solid var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.6);
+            display: grid;
+            grid-template-columns: repeat(4, 200px);
+            grid-template-rows: repeat(3, 200px);
+            gap: 0;
+            margin: 0 auto 30px auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            box-sizing: content-box;
+        }
+
+        .slot {
+            width: 200px;
+            height: 200px;
+            border: 1px dashed #ccc;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        /* Scattered Pieces Pile */
+        #pieces-pile {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 850px;
+            min-height: 220px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #eaddc5;
+            border-radius: 10px;
+        }
+
+        .piece {
+            width: 200px;
+            height: 200px;
+            background-image: url('puzzle.jpg'); /* Make sure your 1600x1200 image is named this */
+            background-size: 800px 600px; /* Scales the 1600x1200 image perfectly to the board size */
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            box-sizing: border-box;
+        }
+
+        .piece.selected {
+            border: 4px solid var(--accent-color);
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(178, 34, 34, 0.4);
+        }
+
+        /* Reveal Button */
+        #view-letter-btn {
+            display: none;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Georgia', serif;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.2s;
+            margin-bottom: 40px;
+        }
+
+        #view-letter-btn:hover {
+            background-color: #8b0000;
+            transform: translateY(-2px);
+        }
+
+        /* Hidden Section for Letter & Gallery */
+        #hidden-content {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        #hidden-content.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Letter Styles */
+        .letter-container {
+            background-color: var(--card-bg);
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--accent-color);
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+
+        .letter-container h2 {
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+
+        /* Gallery Styles */
+        .gallery-title {
+            color: var(--accent-color);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 3px solid white;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Happy Mother's Day, Oma! <span style="color: var(--accent-color);">❤</span></h1>
+    <p class="subtitle">Tap a piece to select it, then tap an empty square to place it. Complete the puzzle to unlock your letter!</p>
+
+    <div id="puzzle-board"></div>
+    <div id="pieces-pile"></div>
+
+    <button id="view-letter-btn">View Your Letter</button>
+
+    <div id="hidden-content">
+        
+        <div class="letter-container">
+            <h2>Dear Oma,</h2>
+            <p>I love you so much! I appreciate all the things you do for me in life. While making this website, so many memories came rushing back, and it made me realize just how many things I took for granted. You poured so much of your life and hard work into us, sacrificing so much of your time and effort.</p>
+            
+            <p>I will always remember you singing 1 Corinthians 13 to us, truly showing us what love is through your actions like giving us massages when you were probably the one who needed them the most. I still can't believe you took all four of us across continents and halfway around the world by yourself when we were just kids in elementary and preschool (especially with me trying to stress you out at the airport!).</p>
+            
+            <p>You always showed your love through all the little things, like making snacks, taking care of us when we were sick, and driving us around when we were kids. I know that you really did your absolute best when it came to taking care of us. If there was ever anything you could have done better, you always tried to be better. You had the hardest job in the family, and you still made it work.</p>
+            
+            <p>You have such a hard job every day, but you always do your best. I am so proud of you and love you so much. I know I took so much of my childhood for granted, and sometimes I still do now, but there is so much that I thought was just "normal" back then that I am deeply appreciative of today.</p>
+            
+            <p>I miss you so much and can’t wait to see you again in Grand Rapids.</p>
+            
+            <p style="text-align: right; margin-top: 30px;"><strong>I love you, Oma,<br>Minsu</strong></p>
+        </div>
+
+        <h2 class="gallery-title">Some Pictures!</h2>
+        <div class="gallery-grid">
+            <img src="PHOTO-2026-05-10-16-57-55.jpg" alt="Family Memory">
+            <img src="PHOTO-2026-05-10-16-57-56.jpg" alt="Family Memory">
+            <img src="PHOTO-2026-05-10-16-44-46 (2).jpg" alt="Family Memory">
+            <img src="PHOTO-2026-05-10-16-44-46 (1).jpg" alt="Family Memory">
+            <img src="PHOTO-2026-05-10-16-44-46.jpg" alt="Family Memory">
+            <img src="PHOTO-2026-05-10-16-57-56 (6).jpg" alt="Family Memory">
+            <img src="PHOTO-2026-05-10-16-57-56 (5).jpg" alt="Family Memory">
+            <img src="PHOTO-2026-05-10-16-57-56 (4).jpg" alt="Family Memory">
+        </div>
+
+    </div>
+
+    <script>
+        const board = document.getElementById('puzzle-board');
+        const pile = document.getElementById('pieces-pile');
+        const viewBtn = document.getElementById('view-letter-btn');
+        const hiddenContent = document.getElementById('hidden-content');
+
+        let pieces = [];
+        let selectedPiece = null;
+
+        // Initialize the puzzle (4x3 Grid = 12 pieces)
+        function init() {
+            for (let i = 0; i < 12; i++) {
+                let slot = document.createElement('div');
+                slot.className = 'slot';
+                slot.dataset.index = i;
+                
+                // Handle tapping a slot on the board
+                slot.addEventListener('click', () => {
+                    if (selectedPiece && slot.children.length === 0) {
+                        slot.appendChild(selectedPiece);
+                        selectedPiece.classList.remove('selected');
+                        selectedPiece = null;
+                        checkWin();
+                    } else if (!selectedPiece && slot.children.length > 0) {
+                        pile.appendChild(slot.children[0]);
+                    }
+                });
+                
+                board.appendChild(slot);
+
+                // Create the pieces
+                let piece = document.createElement('div');
+                piece.className = 'piece';
+                piece.dataset.correctIndex = i;
+                
+                // Calculate background position (4 columns, 3 rows, 200px squares)
+                let x = (i % 4) * 200;
+                let y = Math.floor(i / 4) * 200;
+                piece.style.backgroundPosition = `-${x}px -${y}px`;
+
+                // Handle tapping a piece
+                piece.addEventListener('click', (e) => {
+                    e.stopPropagation(); 
+                    if (piece.parentElement.classList.contains('slot')) {
+                        pile.appendChild(piece);
+                        if (selectedPiece === piece) {
+                            piece.classList.remove('selected');
+                            selectedPiece = null;
+                        }
+                        return;
+                    }
+                    if (selectedPiece === piece) {
+                        piece.classList.remove('selected');
+                        selectedPiece = null;
+                    } else {
+                        if (selectedPiece) selectedPiece.classList.remove('selected');
+                        selectedPiece = piece;
+                        piece.classList.add('selected');
+                    }
+                });
+
+                pieces.push(piece);
+            }
+
+            // Shuffle and add to pile
+            pieces.sort(() => Math.random() - 0.5);
+            pieces.forEach(p => pile.appendChild(p));
+        }
+
+        // Check if all pieces are correct
+        function checkWin() {
+            let win = true;
+            let slots = document.querySelectorAll('.slot');
+            
+            for (let i = 0; i < slots.length; i++) {
+                let slot = slots[i];
+                if (slot.children.length === 0 || slot.children[0].dataset.correctIndex !== slot.dataset.index) {
+                    win = false;
+                    break;
+                }
+            }
+
+            if (win) {
+                // Seamless picture
+                document.querySelectorAll('.slot').forEach(s => s.style.border = 'none');
+                pile.style.display = 'none'; 
+                
+                // Show the unlock button
+                viewBtn.style.display = 'inline-block';
+            }
+        }
+
+        // Handle the reveal button click
+        viewBtn.addEventListener('click', () => {
+            hiddenContent.classList.add('visible');
+            hiddenContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            viewBtn.style.display = 'none'; // Hide button after clicking
+        });
+
+        init();
+    </script>
+</body>
+</html>
